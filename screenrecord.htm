@@ -1,172 +1,750 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OurRecorder || Screen Recoder</title>
-    <meta property="og:title" content="OurRecoder - Online Screen Recoder" />
-    <meta property="og:type" content="A free Online Screen Recoder" />
-    <meta property="og:url" content="https://monu-shaw.github.io/ourrecorder" />
-    <meta property="og:image" content="./favicon-192x192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
-    <link rel="manifest" href="./site.webmanifest">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
-    <style>
-      .bg-indi{
-        background-color: #7430F9;
-      }
-      .text-indi{
-        color: #7430F9;
-      }
-      .btn-indi{
-        background-color: #7430F9;
-        color: azure;
-      }
-      .btn-outline-indi{
-        background-color: azure;
-        color: #7430F9;
-        border: 2px solid #7430F9;
-      }
-      .btn-outline-indi:hover{
-        background-color: #7430F9;
-        color: azure;
-        transition: all 1s;
-      }
-      .resize{
-        overflow: auto;
-        resize: both;
-      }
-      .hide-scrollbar::-webkit-scrollbar {
-        display: none;
-      }
-      .hide-scrollbar {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-      }
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OurRecorder - Screen Recording</title>
+  <meta name="description" content="Record your screen and download the video instantly.">
+  <meta property="og:title" content="OurRecorder - Screen Recording">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monu-shaw.github.io/ourrecorder">
+  <meta property="og:image" content="./android-chrome-512x512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <style>
+    :root {
+      --navy: #17182e;
+      --purple: #7657ff;
+      --purple-dark: #6042de;
+      --lavender: #f1efff;
+      --text: #25263a;
+      --muted: #77798c;
+      --line: #ebeaf2;
+      --white: #ffffff;
+    }
 
-    </style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 92% 8%, rgba(118, 87, 255, .07), transparent 24rem),
+        #fbfbfd;
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.4px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: white;
+      background: var(--purple);
+      box-shadow: 0 8px 18px rgba(118, 87, 255, .22);
+    }
+
+    .brand-mark svg { width: 21px; }
+
+    .secure-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .secure-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #49b98a;
+      box-shadow: 0 0 0 4px #edf8f3;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 38px 0 56px;
+    }
+
+    .heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0 0 5px;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+    }
+
+    .heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .recorder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 22px;
+    }
+
+    .preview-card,
+    .settings-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 12px 35px rgba(31, 30, 69, .055);
+    }
+
+    .preview-card { overflow: hidden; }
+
+    .preview-toolbar {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .preview-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 82px;
+      height: 28px;
+      justify-content: center;
+      border-radius: 999px;
+      color: #74768a;
+      background: #f3f3f7;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #aaaabd;
+    }
+
+    .status-pill.recording {
+      color: #b9324c;
+      background: #fff0f3;
+    }
+
+    .status-pill.recording::before {
+      background: #e24660;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      50% { box-shadow: 0 0 0 5px rgba(226, 70, 96, .12); }
+    }
+
+    .preview {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(45deg, #f7f7fa 25%, transparent 25%, transparent 75%, #f7f7fa 75%),
+        linear-gradient(45deg, #f7f7fa 25%, #fff 25%, #fff 75%, #f7f7fa 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    video {
+      width: 100%;
+      height: 440px;
+      display: block;
+      object-fit: contain;
+      background: #20212c;
+    }
+
+    .empty-state {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .empty-icon {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 22px;
+      color: var(--purple);
+      background: var(--lavender);
+      border: 1px solid #e5e0ff;
+    }
+
+    .empty-icon svg { width: 34px; }
+
+    .empty-state h2 {
+      margin: 0 0 7px;
+      font-size: 17px;
+    }
+
+    .empty-state p {
+      max-width: 280px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .preview-card.has-stream .empty-state { display: none; }
+
+    .controls {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .timer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .timer-icon {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--purple);
+      background: var(--lavender);
+    }
+
+    .action-row { display: flex; gap: 10px; }
+
+    button {
+      height: 46px;
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { cursor: not-allowed; opacity: .48; }
+
+    .primary-button {
+      min-width: 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: white;
+      background: var(--purple);
+      box-shadow: 0 8px 20px rgba(118, 87, 255, .2);
+    }
+
+    .primary-button:hover:not(:disabled) {
+      background: var(--purple-dark);
+      box-shadow: 0 10px 24px rgba(118, 87, 255, .28);
+    }
+
+    .stop-button {
+      min-width: 112px;
+      color: #bc2e49;
+      background: #fff0f3;
+      border: 1px solid #f8d6dc;
+    }
+
+    .settings-card {
+      height: fit-content;
+      padding: 20px;
+    }
+
+    .settings-card h2 {
+      margin: 0 0 18px;
+      font-size: 15px;
+    }
+
+    .field { margin-bottom: 18px; }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #55576a;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    select {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 12px;
+      border: 1px solid #dedee8;
+      border-radius: 9px;
+      color: var(--text);
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(118, 87, 255, .1);
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .audio-info strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 14px;
+    }
+
+    .audio-info span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex: 0 0 auto;
+    }
+
+    .switch input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #dcdde5;
+      transition: background .15s ease;
+      cursor: pointer;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,.16);
+      transition: transform .15s ease;
+    }
+
+    .switch input:checked + .switch-track { background: var(--purple); }
+    .switch input:checked + .switch-track::after { transform: translateX(18px); }
+
+    .tip {
+      display: flex;
+      gap: 9px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .tip svg { width: 16px; flex: 0 0 auto; color: var(--purple); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 10;
+      max-width: calc(100% - 32px);
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: white;
+      background: var(--navy);
+      box-shadow: 0 12px 30px rgba(23, 24, 46, .22);
+      font-size: 13px;
+      font-weight: 700;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 860px) {
+      .recorder-layout { grid-template-columns: 1fr; }
+      .settings-card { order: -1; }
+      .settings-card { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+      .settings-card h2 { grid-column: 1 / -1; }
+      .tip { grid-column: 1 / -1; }
+      .preview, video { min-height: 360px; height: 360px; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { height: 68px; }
+      .topbar-inner, main { width: calc(100% - 28px); }
+      main { padding-top: 24px; }
+      .secure-label { display: none; }
+      .heading { margin-bottom: 16px; }
+      .heading p { display: none; }
+      .settings-card { display: block; }
+      .preview, video { min-height: 260px; height: 260px; }
+      .controls { align-items: stretch; flex-direction: column; }
+      .timer { height: 32px; }
+      .action-row { width: 100%; }
+      .action-row button { flex: 1; }
+    }
+  </style>
 </head>
 <body>
-    
-    <nav class="navbar navbar-expand-lg bg-indi navbar-dark">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">OurRecorder</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="">Home</a>
-              </li>
-              <li class="nav-item dropdown">
-                <a class="nav-link">Screen Recording</a>
-              </li>
-            </ul>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./screenrecord.htm" aria-label="OurRecorder home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 10.5L21 8V16L16 13.5V10.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        OurRecorder
+      </a>
+      <div class="secure-label"><span class="secure-dot"></span>Private &amp; secure</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="heading">
+      <div>
+        <h1>Screen Recorder</h1>
+        <p>Capture, preview, and download your screen.</p>
+      </div>
+    </div>
+
+    <div class="recorder-layout">
+      <section class="preview-card" id="previewCard" aria-label="Screen recording preview">
+        <div class="preview-toolbar">
+          <div class="preview-title">Recording preview</div>
+          <div class="status-pill" id="status">Ready</div>
+        </div>
+        <div class="preview">
+          <video id="video" autoplay muted playsinline aria-label="Screen preview"></video>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 22H16M12 19V22M9 11L11 13L15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2>Your screen preview</h2>
+            <p>Select a screen or window to begin recording.</p>
           </div>
         </div>
-      </nav>
+        <div class="controls">
+          <div class="timer">
+            <span class="timer-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 9V13L15 15M9 2H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span id="timer">00:00</span>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="startButton" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="currentColor" opacity=".25"/>
+                <circle cx="12" cy="12" r="4" fill="currentColor"/>
+              </svg>
+              Start recording
+            </button>
+            <button class="stop-button" id="stopButton" type="button" disabled>Stop</button>
+          </div>
+        </div>
+      </section>
 
-      <div class="container mx-auto my-2 resize hide-scrollbar">
-        <video class="col-12 col-md-9 col-lg-7 mx-auto border rounded-3 w-100  h-100" id="video" width="auto" autoplay controls></video>
-      </div>
-      <div class="col-10 row mx-auto">
-        <div class="">
-          <button class="btn btn-outline-indi" onclick="ONStart()">Start</button>
-          <button class="btn btn-outline-indi" onclick="ONStop()">Stop</button>
-          <select class="btn btn-indi rounded-pill" id="" onchange="setResolution(this)">
-            <option value="6">240p</option>
-            <option value="5">360p</option>
-            <option value="4">480p</option>
-            <option value="3">720p</option>
-            <option value="2">1080p</option>
-            <option value="1">1440p</option>
-            <option value="0">2160p</option>
+      <aside class="settings-card" aria-label="Recording settings">
+        <h2>Recording settings</h2>
+        <div class="field">
+          <label for="resolution">Resolution</label>
+          <select id="resolution">
+            <option value="2160">4K (3840 x 2160)</option>
+            <option value="1440">2K (2560 x 1440)</option>
+            <option value="1080" selected>Full HD (1920 x 1080)</option>
+            <option value="720">HD (1280 x 720)</option>
+            <option value="480">SD (854 x 480)</option>
+            <option value="360">360p (640 x 360)</option>
           </select>
         </div>
-      </div>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
-    <script>
-      let res = [
-      [3840,2160],
-      [2560,1440],
-      [1920,1080],
-      [1280,720],
-      [854,480],
-      [640,360],
-      [426,240],
-      ]
-      var video = document.getElementById('video');
-        var mediaRecorder = null ;
-        var width = 1280;
-        var length = 720;
+        <div>
+          <div class="audio-row">
+            <div class="audio-info">
+              <strong>System audio</strong>
+              <span>Share audio if supported</span>
+            </div>
+            <label class="switch" aria-label="Include system audio">
+              <input type="checkbox" id="audioToggle" checked>
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+        <div class="tip">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 11V16M12 8V8.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>For the best quality, choose a specific tab or screen when prompted.</span>
+        </div>
+      </aside>
+    </div>
+  </main>
 
-      function setResolution(x){
-        width = res[x.value][0];
-        length = res[x.value][1];
-        if(mediaRecorder != null){
-          ONStart();
-        }
-      }
-            
-function ONStart(){
-    navigator.mediaDevices.getDisplayMedia({
-video: {
-  cursor: "always",
-  width: { ideal: width, max: width },
-  height: { ideal: length, max: length}
-},
-audio: {
-    echoCancellation: true,
-    noiseSuppression: true,
-    sampleRate: 44100
-}
-}).then((strem)=>{
-    video.srcObject = strem;
-    
-    mediaRecorder = new MediaRecorder(strem)
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const video = document.getElementById("video");
+    const previewCard = document.getElementById("previewCard");
+    const startButton = document.getElementById("startButton");
+    const stopButton = document.getElementById("stopButton");
+    const resolutionSelect = document.getElementById("resolution");
+    const audioToggle = document.getElementById("audioToggle");
+    const statusPill = document.getElementById("status");
+    const timer = document.getElementById("timer");
+    const toast = document.getElementById("toast");
+
+    let mediaRecorder = null;
+    let screenStream = null;
     let chunks = [];
-    /* videoElem.onloadedmetadata= (e) =>{
-        videoElem.play();
-    } */
+    let elapsedSeconds = 0;
+    let timerId = null;
 
-    mediaRecorder.ondataavailable = function (ev) {
-        console.log({ev})
-        chunks.push(ev.data)
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timeout);
+      showToast.timeout = setTimeout(() => toast.classList.remove("show"), 3200);
     }
-    mediaRecorder.onstop = (ev) => {
-        // window.clearTimeout(timoutStop);
-        let blob = new Blob(chunks, { type: "video/mp4" });
-        chunks = [];
-        strem.getTracks().forEach(function (track) {
-            track.stop();
+
+    function formatTime(seconds) {
+      const minutes = Math.floor(seconds / 60).toString().padStart(2, "0");
+      const remainder = (seconds % 60).toString().padStart(2, "0");
+      return `${minutes}:${remainder}`;
+    }
+
+    function startTimer() {
+      elapsedSeconds = 0;
+      timer.textContent = "00:00";
+      timerId = setInterval(() => {
+        elapsedSeconds += 1;
+        timer.textContent = formatTime(elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerId);
+      timerId = null;
+    }
+
+    function setStatus(label, recording = false) {
+      statusPill.textContent = label;
+      statusPill.classList.toggle("recording", recording);
+    }
+
+    function stopTracks() {
+      if (screenStream) {
+        screenStream.getTracks().forEach(track => track.stop());
+      }
+      screenStream = null;
+      video.srcObject = null;
+      previewCard.classList.remove("has-stream");
+    }
+
+    function chooseMimeType() {
+      const candidates = [
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm",
+        "video/mp4"
+      ];
+      return candidates.find(type => MediaRecorder.isTypeSupported(type)) || "";
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices?.getDisplayMedia) {
+        showToast("Screen recording is not supported in this browser.");
+        return;
+      }
+
+      const height = Number(resolutionSelect.value);
+      const width = Math.round(height * 16 / 9);
+
+      try {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
+          video: {
+            width: { ideal: width, max: width },
+            height: { ideal: height, max: height },
+            frameRate: { ideal: 30, max: 60 }
+          },
+          audio: audioToggle.checked
+            ? { echoCancellation: true, noiseSuppression: true }
+            : false
         });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        document.body.appendChild(a);
-        a.style = 'display: none';
-        a.href = url;
-        a.download = 'test.mp4';
-        a.click();
-        window.URL.revokeObjectURL(url);
 
+        video.srcObject = screenStream;
+        await video.play();
+        previewCard.classList.add("has-stream");
+
+        chunks = [];
+        const mimeType = chooseMimeType();
+        const options = mimeType ? { mimeType, videoBitsPerSecond: 8000000 } : {};
+        mediaRecorder = new MediaRecorder(screenStream, options);
+
+        mediaRecorder.addEventListener("dataavailable", event => {
+          if (event.data.size > 0) chunks.push(event.data);
+        });
+
+        mediaRecorder.addEventListener("stop", () => {
+          if (chunks.length) downloadRecording();
+          mediaRecorder = null;
+          stopTimer();
+          stopTracks();
+          setStatus("Ready");
+          startButton.disabled = false;
+          stopButton.disabled = true;
+        });
+
+        const screenTrack = screenStream.getVideoTracks()[0];
+        screenTrack.addEventListener("ended", () => {
+          if (mediaRecorder?.state === "recording") mediaRecorder.stop();
+        });
+
+        mediaRecorder.start(1000);
+        startTimer();
+        setStatus("Recording", true);
+        startButton.disabled = true;
+        stopButton.disabled = false;
+        showToast("Recording started");
+      } catch (error) {
+        if (error.name === "NotAllowedError") {
+          showToast("Screen sharing was cancelled.");
+        } else {
+          showToast(error.message || "Unable to start screen recording.");
+        }
+        stopTracks();
+        setStatus("Ready");
+        startButton.disabled = false;
+        stopButton.disabled = true;
+      }
     }
 
-    mediaRecorder.start();
-});
-}
-async function  ONStop(){
-  if(mediaRecorder != null){
-    await mediaRecorder.stop()
-  }else{
-    alert('No Video Recoding Started');
-  }
-    
-}
-    </script>
+    function downloadRecording() {
+      const mimeType = mediaRecorder?.mimeType || chunks[0]?.type || "video/webm";
+      const blob = new Blob(chunks, { type: mimeType });
+      chunks = [];
+      const extension = mimeType.includes("mp4") ? "mp4" : "webm";
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+      link.href = url;
+      link.download = `ourrecorder-${stamp}.${extension}`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Recording saved");
+    }
+
+    function stopRecording() {
+      if (mediaRecorder?.state === "recording") {
+        setStatus("Processing");
+        stopButton.disabled = true;
+        mediaRecorder.stop();
+      }
+    }
+
+    startButton.addEventListener("click", startRecording);
+    stopButton.addEventListener("click", stopRecording);
+  </script>
 </body>
 </html>
